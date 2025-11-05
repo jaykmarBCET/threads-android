@@ -57,6 +57,11 @@ const SignupScreen = () => {
             return;
          }
 
+         if(!data.session){
+          Alert.alert("Please Check your inbox  for email")
+         }
+         
+
          console.log(data)
          
 

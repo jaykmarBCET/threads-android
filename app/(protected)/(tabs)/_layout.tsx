@@ -1,10 +1,18 @@
-import { Tabs } from "expo-router";
+import { Redirect, Tabs } from "expo-router";
 import { Text } from "react-native";
 import { Ionicons, Feather,FontAwesome } from '@expo/vector-icons'
+import { useAuth } from "@/providers/AuthProvider";
+import { useEffect } from "react";
 
 
 
 export default function RootLayout() {
+
+    const {isAuthenticated} = useAuth()
+
+    if(!isAuthenticated){
+        <Redirect href={"/login"} />
+    }
 
     return (
         <Tabs initialRouteName="index" screenOptions={
