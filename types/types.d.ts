@@ -15,5 +15,5 @@ export type Post = {
     user:User;
     parent_id:string|null;
     parent:Post|null;
-    reploes:Post[]
+    replies:Post[]
 }

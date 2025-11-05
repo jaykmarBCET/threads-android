@@ -1,6 +1,6 @@
 import { Tabs } from "expo-router";
 import { Text } from "react-native";
-import { Ionicons, Feather } from '@expo/vector-icons'
+import { Ionicons, Feather,FontAwesome } from '@expo/vector-icons'
 
 
 
