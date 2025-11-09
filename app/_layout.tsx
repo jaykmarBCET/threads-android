@@ -1,7 +1,7 @@
-import { Slot } from "expo-router";
+import { Slot, Stack } from "expo-router";
 import "../global.css";
 import { ThemeProvider, DarkTheme } from "@react-navigation/native";
-import { AuthProvider } from "@/providers/AuthProvider";
+import { AuthProvider } from "@/providers/AuthProvider"
 
 const myTheme = {
   ...DarkTheme,

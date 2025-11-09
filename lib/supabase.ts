@@ -1,27 +1,21 @@
-import AsyncStorage from '@react-native-async-storage/async-storage'
-import { createClient } from '@supabase/supabase-js'
-import { AppState } from 'react-native'
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { createClient } from "@supabase/supabase-js";
+import { AppState } from "react-native";
 
-const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_PROJECT_URL!
-const supabasePublishableKey = process.env.EXPO_PUBLIC_SUPABASE_SECRET_KEY!
+const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_PROJECT_URL!;
+const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!;
 
-if(!supabaseUrl || !supabasePublishableKey){
-    console.log("Missing supabase api key")
-}
-
-export const supabase = createClient(supabaseUrl, supabasePublishableKey, {
+export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
-    storage: AsyncStorage,
-    autoRefreshToken: true,
-    persistSession: true,
+    storage: AsyncStorage, // ✅ persists session
+    autoRefreshToken: true, // ✅ refresh automatically
+    persistSession: true,   // ✅ restores on reload
     detectSessionInUrl: false,
   },
-})
+});
 
-AppState.addEventListener("change",(state)=>{
-    if(state==='active'){
-        supabase.auth.startAutoRefresh()
-    }else{
-        supabase.auth.stopAutoRefresh()
-    }
-})
+// ✅ Auto refresh when app becomes active
+AppState.addEventListener("change", (state) => {
+  if (state === "active") supabase.auth.startAutoRefresh();
+  else supabase.auth.stopAutoRefresh();
+});

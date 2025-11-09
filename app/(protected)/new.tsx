@@ -1,9 +1,24 @@
 import { View, Text, TextInput, Pressable, KeyboardAvoidingView, Platform } from 'react-native'
 import React, { useState } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { supabase } from '@/lib/supabase'
+import { useAuth } from '@/providers/AuthProvider'
 
 const CreatePostScreen = () => {
     const [text, setText] = useState("")
+    const {user} = useAuth()
+    const onSubmit = async()=>{
+        if(!text)return;
+
+       const {data,error} =  await supabase.from("post").insert({content:text,user_id:user?.id,parent_id:null})
+       if(error){
+        console.log(error)
+        return
+       }
+
+    }
+
+
     return (
         <SafeAreaView edges={["bottom"]} className='p-4  flex-1'>
             <KeyboardAvoidingView 
@@ -24,7 +39,7 @@ const CreatePostScreen = () => {
 
                 <View className='mt-auto'>
                     <Pressable
-                        onPress={() => console.log("post:", text)}
+                        onPress={() => onSubmit()}
                         className='bg-white p-2 px-6 self-end rounded-full'
                     >
                         <Text className='text-black font-bold'>Post</Text>

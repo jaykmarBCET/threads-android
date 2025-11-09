@@ -5,6 +5,7 @@ import { useAuth } from '@/providers/AuthProvider'
 
 const AuthScreen = () => {
   const {isAuthenticated} = useAuth()
+  
 
   if(isAuthenticated){
     <Redirect href={"/(protected)/(tabs)"} />

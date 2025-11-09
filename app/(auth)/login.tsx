@@ -1,7 +1,8 @@
 import { supabase } from '@/lib/supabase';
+import { useAuth } from '@/providers/AuthProvider';
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
-import React, { useState } from 'react';
+import { router, useRouter } from 'expo-router';
+import React, { useEffect, useState } from 'react';
 import {
     ActivityIndicator,
     Alert,
@@ -22,6 +23,8 @@ const LoginScreen = () => {
   const [secure, setSecure] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const router = useRouter()
+  const {isAuthenticated} = useAuth()
 
   const validate = () => {
     setError(null);
@@ -52,9 +55,13 @@ const LoginScreen = () => {
     try {
       
          const {data,error} = await supabase.auth.signInWithPassword({email:email,password:password})
+         
          if(error){
             Alert.alert(error.message)
             return;
+         }
+         if(data){
+          router.push("/(protected)/(tabs)")
          }
          
 
@@ -66,6 +73,12 @@ const LoginScreen = () => {
       setLoading(false);
     }
   };
+
+  useEffect(()=>{
+    if(isAuthenticated){
+      router.push("/(protected)/(tabs)/(home)")
+    }
+  },[])
 
   return (
     <KeyboardAvoidingView

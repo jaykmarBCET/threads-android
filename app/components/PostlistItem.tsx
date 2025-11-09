@@ -2,6 +2,7 @@ import type { Post } from '@/types/types';
 import { Feather } from '@expo/vector-icons';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
+import { router } from 'expo-router';
 import React from 'react';
 import { Dimensions, Image, Pressable, Share, Text, View } from 'react-native';
 
@@ -9,39 +10,30 @@ dayjs.extend(relativeTime);
 
 const { width } = Dimensions.get('window');
 
-export default function PostListItem({
-  post,
-  onPress,
-}: {
-  post: Post;
-  onPress?: () => void;
-}) {
+export default function PostListItem({ post }: { post: Post }) {
   const user = post.user as { name?: string; username?: string; image?: string } | undefined;
   const media = Array.isArray((post as any).media) ? (post as any).media : [];
   const replyCount = Array.isArray(post.replies) ? post.replies.length : 0;
-  const likeCount = Array.isArray((post as any).likes) ? (post as any).likes.length : 0;
+  const likeCount = Array.isArray((post as any).likes) ? post.asany.likes.length : 0;
   const repostCount = (post as any).reposts ? (post as any).reposts.length || 0 : 0;
 
   const singleImageWidth = Math.min(width - 120, 520);
   const gridImageSize = Math.min((width - 152) / 2, 180);
-
   const timeLabel = post.createdAt ? dayjs(post.createdAt).fromNow() : '';
 
   const handleShare = async () => {
     try {
-      await Share.share({
-        message: post.content,
-        // You can add url if you have one
-        // url: `https://yourapp.com/post/${post.id}`,
-      });
+      await Share.share({ message: post.content });
     } catch (error) {
       console.error(error);
     }
   };
 
+  const openPost = () => router.push(`/(protected)/(tabs)/(home)/post/${post.id}`);
+
   return (
     <Pressable
-      onPress={onPress}
+      onPress={openPost}
       android_ripple={{ color: 'rgba(0,0,0,0.04)' }}
       className="px-3 py-2"
       accessibilityRole="button"
@@ -91,39 +83,22 @@ export default function PostListItem({
 
             <View className="flex-row items-center justify-between mt-3">
               <View className="flex-row items-center space-x-6">
-                <Pressable
-                  className="flex-row items-center rounded-full p-2"
-                  accessibilityRole="button"
-                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                >
+                <Pressable className="flex-row items-center rounded-full p-2">
                   <Feather name="message-circle" size={18} color="#9CA3AF" />
                   <Text className="text-gray-400 ml-2 text-sm">{replyCount || ''}</Text>
                 </Pressable>
 
-                <Pressable
-                  className="flex-row items-center rounded-full p-2"
-                  accessibilityRole="button"
-                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                >
+                <Pressable className="flex-row items-center rounded-full p-2">
                   <Feather name="repeat" size={18} color="#9CA3AF" />
                   <Text className="text-gray-400 ml-2 text-sm">{repostCount || ''}</Text>
                 </Pressable>
 
-                <Pressable
-                  className="flex-row items-center rounded-full p-2"
-                  accessibilityRole="button"
-                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                >
+                <Pressable className="flex-row items-center rounded-full p-2">
                   <Feather name="heart" size={18} color="#9CA3AF" />
                   <Text className="text-gray-400 ml-2 text-sm">{likeCount || ''}</Text>
                 </Pressable>
 
-                <Pressable
-                  className="flex-row items-center rounded-full p-2"
-                  accessibilityRole="button"
-                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                  onPress={handleShare}
-                >
+                <Pressable className="flex-row items-center rounded-full p-2" onPress={handleShare}>
                   <Feather name="share" size={18} color="#9CA3AF" />
                 </Pressable>
               </View>
