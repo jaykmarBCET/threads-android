@@ -6,6 +6,7 @@ const PostLayout = () => {
   return (
     <Stack>
       <Stack.Screen name='post/[id]' options={{title:"PostDetails"}}/>
+      <Stack.Screen name='index' options={{title:"Home"}}/>
     </Stack>
   )
 }

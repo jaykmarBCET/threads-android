@@ -3,6 +3,7 @@ import React, { useState } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/providers/AuthProvider'
+import { router } from 'expo-router'
 
 const CreatePostScreen = () => {
     const [text, setText] = useState("")
@@ -15,6 +16,8 @@ const CreatePostScreen = () => {
         console.log(error)
         return
        }
+
+       router.push("/(protected)/(tabs)")
 
     }
 

@@ -21,10 +21,14 @@ export default function RootLayout() {
                 headerTitleAlign: "center",
                 headerStyle:
                     { height: 90 },
+                    
 
             }
-        } >
-            <Tabs.Screen name="index"
+
+            
+           
+        } initialRouteName="index" >
+            <Tabs.Screen name="index" 
                 options={{
                     title: "Home",
                     tabBarIcon: ({ color, size }) => <Feather size={size} color={color} name="home" />,
@@ -32,14 +36,12 @@ export default function RootLayout() {
                 }}
             />
             <Tabs.Screen name="(home)"
-                options={{
-                    title: "Home",
-                    headerShown: false,
-                    href: null,
-                    tabBarIcon: ({ color, size }) => <Feather size={size} color={color} name="home" />,
-
-                }}
-            />
+            options={{
+                href:null,
+                headerShown:false
+            }}
+            
+             />
             <Tabs.Screen name="search"
                 options={{
                     title: "Search",
