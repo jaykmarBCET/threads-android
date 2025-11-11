@@ -3,7 +3,6 @@ import { AntDesign,Feather,Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { useAuth } from '@/providers/AuthProvider';
 
-import { router } from 'expo-router';
 import { createPost } from '@/services/posts';
 
 export default function PostReplyInput({ postId }: { postId: string }) {

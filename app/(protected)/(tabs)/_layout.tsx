@@ -27,18 +27,12 @@ export default function RootLayout() {
 
             
            
-        } initialRouteName="index" >
-            <Tabs.Screen name="index" 
-                options={{
-                    title: "Home",
-                    tabBarIcon: ({ color, size }) => <Feather size={size} color={color} name="home" />,
-
-                }}
-            />
+        }  >
+            
             <Tabs.Screen name="(home)"
             options={{
-                href:null,
-                headerShown:false
+                headerShown:false,
+                tabBarIcon:({color,size})=><Feather color={color} size={size} name="home" />
             }}
             
              />

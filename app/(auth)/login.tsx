@@ -61,7 +61,7 @@ const LoginScreen = () => {
             return;
          }
          if(data){
-          router.push("/(protected)/(tabs)")
+          router.push("/(protected)/(tabs)/(home)")
          }
          
 

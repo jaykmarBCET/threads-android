@@ -1,14 +1,21 @@
-import { View, Text, ActivityIndicator, Pressable } from "react-native";
+import { View, Text, ActivityIndicator, Pressable, Image } from "react-native";
 import React, { useEffect, useState } from "react";
 import { getProfileById } from "@/services/profiles";
 import { useAuth } from "@/providers/AuthProvider";
-import { Link } from "expo-router";
+import { Link, router } from "expo-router";
 import SupabaseImage from "./SupabaseImage";
+import { supabase } from "@/lib/supabase";
 
 export default function ProfileHeader() {
   const { user } = useAuth();
+  
   const [profile, setProfile] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+
+  const SignOut = async()=>{
+    const {error} = await supabase.auth.signOut()
+    console.log(error)
+  }
 
   useEffect(() => {
     if (!user?.id) return;
@@ -32,32 +39,32 @@ export default function ProfileHeader() {
   return (
     <View className="p-4 gap-4">
       <View className="flex-row items-center justify-between gap-2">
-        <View className="gap-1">
+        <View className="gap-1 border ">
           <Text className="text-white text-2xl font-bold">
-            {profile?.full_name&&profile.full_name}
+            {profile.name}
           </Text>
-          <Text className="text-neutral-200 text-lg">{profile?.username&&profile?.username}</Text>
+          <Text className="text-neutral-200 text-lg">{profile?.username}</Text>
         </View>
 
         <SupabaseImage
-          bucket="avatars"
-          path={profile?.avatar_url&&profile?.avatar_url}
+          path={profile?.image}
           className="w-20 h-20 rounded-full"
-          transform={{ width: 80, height: 80 }}
+          
         />
+       
       </View>
 
       <Text className="text-neutral-200 leading-snug">{profile?.bio}</Text>
 
       <View className="flex-row gap-2">
         
-          <Pressable className="flex-1 py-2 rounded-lg border-2 border-neutral-800">
+          <Pressable onPress={()=>router.push("/(protected)/editprofile")} className="flex-1 py-2 rounded-lg border-2 border-neutral-800">
             <Text className="text-center text-neutral-200">Edit Profile</Text>
           </Pressable>
         
 
-        <Pressable className="flex-1 py-2 rounded-lg border-2 border-neutral-800">
-          <Text className="text-center text-neutral-200">Share Profile</Text>
+        <Pressable onPress={SignOut} className="flex-1 py-2 rounded-lg border-2 border-neutral-800">
+          <Text className="text-center text-neutral-200">Logout</Text>
         </Pressable>
       </View>
     </View>

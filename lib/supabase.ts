@@ -9,12 +9,12 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
     storage: AsyncStorage, // ✅ persists session
     autoRefreshToken: true, // ✅ refresh automatically
-    persistSession: true,   // ✅ restores on reload
+    persistSession: true,   
     detectSessionInUrl: false,
   },
 });
 
-// ✅ Auto refresh when app becomes active
+
 AppState.addEventListener("change", (state) => {
   if (state === "active") supabase.auth.startAutoRefresh();
   else supabase.auth.stopAutoRefresh();

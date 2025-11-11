@@ -52,6 +52,7 @@ const SignupScreen = () => {
     try {
       
          const {data,error} = await supabase.auth.signUp({email:email,password:password})
+         console.log(data,error)
          if(error){
             Alert.alert(error.message)
             return;

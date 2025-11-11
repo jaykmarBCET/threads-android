@@ -5,6 +5,9 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 import { Tables } from '@/types/database.types';
 import { Link } from 'expo-router';
 import SupabaseImage from './SupabaseImage';
+import { useEffect, useState } from 'react';
+import { fetchAllLikes, likePost } from '@/services/posts';
+import { useAuth } from '@/providers/AuthProvider';
 
 dayjs.extend(relativeTime);
 
@@ -14,16 +17,25 @@ type PostWithUser = Tables<'post'> & {
 };
 
 export default function PostDetails({ post }: { post: PostWithUser }) {
+    const [likes, setLikes] = useState<any[]>([])
+    const { user } = useAuth()
+
+
+    const getLikes = async () => {
+        const response = await fetchAllLikes(post.id)
+        setLikes(response)
+    }
+    useEffect(() => {
+        getLikes()
+    }, [])
     return (
 
         <Pressable className='p-4 border-b border-gray-800/70 gap-4'>
             {/* Author info */}
             <View className='flex-row items-center gap-3'>
-                <SupabaseImage
-                    bucket='avatars'
+                <SupabaseImage 
                     path={post.user.avatar_url!}
                     className='w-12 h-12 rounded-full'
-                    transform={{ width: 50, height: 50 }}
                 />
                 <View>
                     <Text className='text-white font-bold'>{post.user.username}</Text>
@@ -42,9 +54,12 @@ export default function PostDetails({ post }: { post: PostWithUser }) {
 
             {/* Interaction Buttons */}
             <View className='flex-row gap-4 mt-2'>
-                <Pressable className='flex-row items-center'>
-                    <Ionicons name='heart-outline' size={20} color='#d1d5db' />
-                    <Text className='text-gray-300 ml-2'>0</Text>
+                <Pressable onPress={async() => {
+                    await likePost(post.id,user?.id!)
+                    await getLikes()
+                }} className='flex-row items-center'>
+                    <Ionicons  name={likes.some(like=>like.likeBy===user?.id)?"heart":'heart-outline'} size={20} color={likes.some(like=>like.likeBy===user?.id)?"#a34567":'#d1d5db'} />
+                    <Text className='text-gray-300 ml-2'>{likes.length}</Text>
                 </Pressable>
 
                 <Pressable className='flex-row items-center'>

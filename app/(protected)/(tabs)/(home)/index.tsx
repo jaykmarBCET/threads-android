@@ -5,35 +5,21 @@ import { Link } from 'expo-router';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/providers/AuthProvider';
 import { Post } from '@/types/types';
+import { fetchPosts } from '@/services/posts';
 
 function HomeScreen() {
   const { user } = useAuth();
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(false);
 
-  const fetchPosts = async () => {
-    if (!user) return;
-    setLoading(true);
+  const getPost = async()=>{
+    const data = await fetchPosts()
+    setPosts(data)
 
-    const { data, error } = await supabase
-      .from('post')
-      .select(`
-        *
-      `)
-      .order('created_at', { ascending: false }); // ✅ optional sorting
-
-    setLoading(false);
-
-    if (error) {
-      console.log('Error fetching posts:', error.message);
-      return;
-    }
-
-    setPosts(data || []);
-  };
+  }
 
   useEffect(() => {
-    fetchPosts();
+    getPost()
   }, [user]); // ✅ refetch when user changes
 
   return (

@@ -3,6 +3,7 @@ export type User={
     id:string;
     username:string;
     name:string;
+    fullName?:string
     image:string;
     bio:string;
 }
