@@ -13,6 +13,7 @@ export type Post = {
     createdAt:string;
     content:string;
     user_id:string;
+    image?:string;
     user:User;
     parent_id:string|null;
     parent:Post|null;

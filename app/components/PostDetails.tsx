@@ -34,7 +34,7 @@ export default function PostDetails({ post }: { post: PostWithUser }) {
             {/* Author info */}
             <View className='flex-row items-center gap-3'>
                 <SupabaseImage 
-                    path={post.user.avatar_url!}
+                    path={post.user.image!}
                     className='w-12 h-12 rounded-full'
                 />
                 <View>

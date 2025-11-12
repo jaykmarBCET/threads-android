@@ -7,7 +7,6 @@ const SearchScreen = () => {
   const [posts, setPosts] = useState<any[]>([]);
   const [text, setText] = useState<string>("");
 
-  console.log(posts[0])
 
   const getPost = async (query: string) => {
     const data = await searchPost(query);
@@ -28,7 +27,7 @@ const SearchScreen = () => {
           getPost(val);
         }}
         value={text}
-        className="border border-gray-800 mx-2 py-5  rounded-md pl-5"
+        className="border text-white border-gray-800 mx-2 py-5  rounded-md pl-5"
       />
 
       <FlatList

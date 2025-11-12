@@ -1,12 +1,14 @@
 import { View, Text, TextInput, Pressable, KeyboardAvoidingView, Platform } from 'react-native'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/providers/AuthProvider'
 import { router } from 'expo-router'
+import { getProfileById } from '@/services/profiles'
 
 const CreatePostScreen = () => {
     const [text, setText] = useState("")
+    const [profile, setProfile] = useState<any>()
     const {user} = useAuth()
     const onSubmit = async()=>{
         if(!text)return;
@@ -17,9 +19,20 @@ const CreatePostScreen = () => {
         return
        }
 
-       router.push("/(protected)/(tabs)")
+       router.push("/(protected)/(tabs)/(home)")
 
     }
+
+    const getUser = async()=>{
+        const response = await getProfileById(user?.id!)
+        setProfile(response)
+    }
+
+    
+
+    useEffect(()=>{
+        getUser()
+    },[])
 
 
     return (
@@ -29,7 +42,7 @@ const CreatePostScreen = () => {
             behavior={Platform.OS==="ios" ?"padding":"height"}
             keyboardVerticalOffset={Platform.OS==='ios'?60:0}
             >
-                <Text className='text-white text-lg font-bold'>username</Text>
+                <Text className='text-white text-lg font-bold'>{profile?.username}</Text>
                 <TextInput
                     value={text}
                     onChangeText={setText}
